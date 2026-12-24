@@ -23,12 +23,12 @@
       },
       "versions": [
         {
-          "version": "1.1.6",
-          "publishTimestamp": 1798129484,
+          "version": "1.1.7",
+          "publishTimestamp": 0,
           "source": {
             "type": "git",
             "url": "https://github.com/KT2024/dsh-plugin-fenxiang-saving-assistant",
-            "commit": "0616c018a40305844e3e8c22ef0ff8147b31ed3f"
+            "commit": "0000000000000000000000000000000000000000"
           },
           "engines": {
             "dsh": ">=0.2.0"

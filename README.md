@@ -1,6 +1,6 @@
 # dsh-plugin-fenxiang-saving-assistant (粉象购物省钱管家)
 
-Version 1.1.6, by Fenxiang Life (https://ai.fenxianglife.com). MIT licensed.
+Version 1.1.7, by Fenxiang Life (https://ai.fenxianglife.com). MIT licensed.
 
 A DeepSeek Harness (`dsh`) bundle plugin providing **MCP**, **Skill**, and **A2A** integration for Fenxiang's read-only shopping price-comparison and buying-advice services.
 

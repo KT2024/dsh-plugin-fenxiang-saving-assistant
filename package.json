@@ -1,6 +1,6 @@
 {
   "name": "dsh-plugin-fenxiang-saving-assistant",
-  "version": "1.1.6",
+  "version": "1.1.7",
   "description": "Fenxiang shopping saving assistant: multi-platform price comparison across Taobao/Tmall, JD and Vipshop, historical prices, coupons, best-buy advice, budget-based recommendations, and A2A agent access (read-only).",
   "type": "module",
   "main": "./lib/index.js",

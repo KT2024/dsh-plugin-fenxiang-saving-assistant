@@ -31,7 +31,7 @@ DEFAULT_URL = "https://api.fenxianglife.com/njia/mcp"
 # 渠道包打包时由 build.py 写入（需求 CALL-20）：WorkBuddy、豆包的包分别是 workbuddy、doubao，GitHub 的为空；
 # 也可以用环境变量 FENXIANG_MCP_CHANNEL 指定。请求地址带上 ?channel=，服务端才认得出官方渠道
 DEFAULT_CHANNEL = ""
-SKILL_VERSION = "dev"
+SKILL_VERSION = "1.1.7"
 USER_AGENT = "fenxiang-saving-assistant-skill/" + SKILL_VERSION
 APPLY_URL = "https://ai.fenxianglife.com"
 TOOLS = (
@@ -69,6 +69,16 @@ class _TrustedRedirectHandler(urllib.request.HTTPRedirectHandler):
         return super().redirect_request(req, fp, code, msg, headers, newurl)
 
 
+def validate_api_key(key):
+    """凭据边界校验：拒绝空白、换行、控制或非 ASCII 字符，防止构造请求头异常回显 Key 明文。"""
+    if not key:
+        return ""
+    value = str(key)
+    if any(ch.isspace() or not (33 <= ord(ch) <= 126) for ch in value):
+        raise McpError("API Key 含非法字符（不允许空白、换行、控制或非 ASCII 字符）；为安全起见不回显 Key 内容")
+    return value
+
+
 class McpClient:
     def __init__(self, url, api_key, timeout=60):
         if not is_https_url(url):
@@ -77,7 +87,7 @@ class McpClient:
             raise McpError("为保护 API Key，只允许发往 fenxianglife.com 的 HTTPS 地址；"
                            "请改用官方地址 %s，或去掉 Key 后再访问自定义地址" % DEFAULT_URL)
         self.url = url
-        self.api_key = api_key
+        self.api_key = validate_api_key(api_key)
         self.timeout = timeout
         self._opener = urllib.request.build_opener(_TrustedRedirectHandler())
         self._ids = itertools.count(1)
@@ -123,7 +133,7 @@ class McpClient:
         return self.rpc("initialize", {
             "protocolVersion": "2025-06-18",
             "capabilities": {},
-            "clientInfo": {"name": "fenxiang-skill-script", "version": "2.0.0"},
+            "clientInfo": {"name": "fenxiang-skill-script", "version": SKILL_VERSION},
         })
 
     def list_tools(self):
@@ -215,7 +225,7 @@ def load_api_key(path=None):
     if not key and path:
         with open(os.path.expanduser(path), "r", encoding="utf-8") as handle:
             key = handle.read().strip()
-    return key
+    return validate_api_key(key)
 
 
 def build_client(args):
@@ -275,6 +285,9 @@ def main():
         return 0
     except McpError as error:
         print("ERROR: %s" % error, file=sys.stderr)
+        return 1
+    except Exception as error:
+        print("ERROR: 请求执行失败（异常类型 %s）；为防凭据泄露不回显原始异常详情" % type(error).__name__, file=sys.stderr)
         return 1
 
 
