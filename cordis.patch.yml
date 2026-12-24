@@ -1,0 +1,4 @@
+# Fenxiang Saving Assistant DSH bundle patch
+- insert:
+    - id: fenxiang-saving-assistant
+      name: dsh-plugin-fenxiang-saving-assistant

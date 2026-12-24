@@ -1,0 +1,40 @@
+{
+  "format": 1,
+  "title": {
+    "en": "Fenxiang plugins for DeepSeek Harness",
+    "zh": "粉象 DeepSeek Harness 插件"
+  },
+  "plugins": [
+    {
+      "name": "dsh-plugin-fenxiang-saving-assistant",
+      "title": {
+        "en": "Fenxiang Saving Assistant",
+        "zh": "粉象购物省钱管家"
+      },
+      "description": {
+        "en": "Multi-platform price comparison, historical lows, coupons and buying advice for Taobao/Tmall, JD and Vipshop. Read-only.",
+        "zh": "淘宝、天猫、京东、唯品会购物比价、历史最低价、优惠券与省钱买法查询，按预算挑好物并支持多款对比；只读查询，不下单。"
+      },
+      "icon": "icons/icon.svg",
+      "author": "粉象生活",
+      "homepage": "https://github.com/KT2024/dsh-plugin-fenxiang-saving-assistant",
+      "repository": {
+        "url": "https://github.com/KT2024/dsh-plugin-fenxiang-saving-assistant"
+      },
+      "versions": [
+        {
+          "version": "1.1.6",
+          "publishTimestamp": 0,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/KT2024/dsh-plugin-fenxiang-saving-assistant",
+            "commit": "0000000000000000000000000000000000000000"
+          },
+          "engines": {
+            "dsh": ">=0.2.0"
+          }
+        }
+      ]
+    }
+  ]
+}

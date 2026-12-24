@@ -1,0 +1,50 @@
+{
+  "name": "dsh-plugin-fenxiang-saving-assistant",
+  "version": "1.1.6",
+  "description": "Fenxiang shopping saving assistant: multi-platform price comparison across Taobao/Tmall, JD and Vipshop, historical prices, coupons, best-buy advice, budget-based recommendations, and A2A agent access (read-only).",
+  "type": "module",
+  "main": "./lib/index.js",
+  "icon": "./icon.svg",
+  "exports": {
+    ".": "./lib/index.js",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./locale/*.json": "./locale/*.json",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "icon.svg",
+    "locale/*.json",
+    "lib/index.js",
+    "cordis.patch.yml",
+    "skills",
+    "README.md",
+    "LICENSE"
+  ],
+  "license": "MIT",
+  "author": "粉象生活",
+  "homepage": "https://github.com/KT2024/dsh-plugin-fenxiang-saving-assistant",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/KT2024/dsh-plugin-fenxiang-saving-assistant.git"
+  },
+  "keywords": [
+    "dsh-plugin",
+    "deepseek-harness",
+    "cordis",
+    "mcp",
+    "a2a",
+    "shopping",
+    "price-comparison"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "dependencies": {
+    "@deepseek-ai/dsh-mcp-client": ">=0.2.1-rc.1 <0.3.0"
+  },
+  "engines": {
+    "node": ">=20.3"
+  }
+}
