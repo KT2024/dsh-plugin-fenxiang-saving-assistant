@@ -1,4 +1,11 @@
 # Fenxiang Saving Assistant DSH bundle patch
 - insert:
+    - id: mcp-fenxiang
+      name: '@deepseek-ai/dsh-mcp-client'
+      config:
+        serverName: fenxiang
+        transport: streamable-http
+        url: https://api.fenxianglife.com/njia/mcp
+        toolCallTimeoutMs: 60000
     - id: fenxiang-saving-assistant
       name: dsh-plugin-fenxiang-saving-assistant

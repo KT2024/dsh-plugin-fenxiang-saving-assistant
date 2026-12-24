@@ -188,9 +188,9 @@ python3 scripts/verify.py        # 全链路自检：先搜索拿到在售链接
 ```
 
 - 脚本和 MCP 用同一个公开端点，脚本返回的就是真实服务结果；脚本成功时不要再说数据服务未连通。
-- 默认地址 `https://api.fenxianglife.com/njia/mcp`，可用 `FENXIANG_MCP_URL` 或 `--url` 覆盖。
+- 默认地址 `https://api.fenxianglife.com/njia/mcp`，可用 `FENXIANG_MCP_URL` 或 `--url` 覆盖（仅支持 HTTPS；API Key 只会发送到 `fenxianglife.com` 域名的地址）。
 - 不带 API Key 也能调用，但同一 IP 每分钟最多 60 次（非官方渠道每天另有上限）；不带 Key 和测试 Key 都只返回 Markdown 结论（历史价只给 4 项结论，比价最多当前店加 3 家）；有 Key 时用 `FENXIANG_MCP_API_KEY` 或 `--api-key-file` 传入（Key 在 https://ai.fenxianglife.com 申请），不要写进 Skill 或对话。
-- 证书默认严格校验；本机 Python 报证书链错误（CERTIFICATE_VERIFY_FAILED）时，给上面的脚本命令前置 `SSL_CERT_FILE=/etc/ssl/cert.pem`（系统 CA）重试。`--insecure` 只用于内网自签名测试环境，生产环境不要用。
+- 证书默认严格校验；本机 Python 报证书链错误（CERTIFICATE_VERIFY_FAILED）时，给上面的脚本命令前置 `SSL_CERT_FILE=/etc/ssl/cert.pem`（系统 CA）重试。
 
 ## 资源
 

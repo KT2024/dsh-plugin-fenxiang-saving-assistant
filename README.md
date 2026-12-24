@@ -8,7 +8,7 @@ A DeepSeek Harness (`dsh`) bundle plugin providing **MCP**, **Skill**, and **A2A
 
 - **MCP (remote)**: server name `fenxiang`, Streamable HTTP `https://api.fenxianglife.com/njia/mcp` (9 read-only tools: `buy_advice`, `batch_analyze`, `compare_by_name`, `recommend_goods`, `goods_search`, `history_price`, `compare_price`, `saving_plan`, `waimai_coupon`). No API key required.
 - **Skill**: runtime skill `fenxiang-saving-assistant` registered via `ctx.skills.register` with full buying-advice rules, plus bundled `scripts/` and `references/` inside `skills/fenxiang-saving-assistant/`.
-- **MCP (A2A stdio bridge)**: server name `fenxiang-a2a`, spawning `python3 skills/fenxiang-saving-assistant/scripts/fenxiang_a2a.py mcp`, which bridges to Fenxiang's A2A 0.2.6 endpoint `https://api.fenxianglife.com/njia/open/a2a` and exposes `fenxiang_a2a_ask` and `fenxiang_a2a_agent_card`. Public Agent Card: `https://api.fenxianglife.com/njia/open/a2a/.well-known/agent.json`.
+- **A2A native tools**: `fenxiang_a2a_ask` and `fenxiang_a2a_agent_card` registered directly via `ctx.tools.register` (Node built-in `fetch`, no Python required), calling Fenxiang's A2A 0.2.6 endpoint `https://api.fenxianglife.com/njia/open/a2a`. The bundled script `scripts/fenxiang_a2a.py` is also available as a standalone CLI / MCP stdio bridge. Public Agent Card: `https://api.fenxianglife.com/njia/open/a2a/.well-known/agent.json`.
 
 ## Install in DeepSeek Harness
 
@@ -26,5 +26,5 @@ A2A JSON-RPC requires header `X-Api-Key`. Apply for your own key at https://ai.f
 ## Network, permissions, and side effects
 
 - Network: only `https://api.fenxianglife.com` (`/njia/mcp` and `/njia/open/a2a`). User query text/links/budgets are sent there for read-only lookup.
-- Local process: spawns `python3` (stdlib only) via stdio for `fenxiang-a2a`; no lifecycle install scripts, no native binaries, no postinstall.
+- Local process: A2A tools run in-process via Node built-in `fetch` (no subprocess spawned); zero npm runtime dependencies and no lifecycle install scripts.
 - No credentials are bundled. Privacy policy: https://ai.fenxianglife.com/legal/assistant-privacy

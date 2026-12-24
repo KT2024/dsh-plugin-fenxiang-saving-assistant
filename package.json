@@ -41,9 +41,6 @@
       "patch": "./cordis.patch.yml"
     }
   },
-  "dependencies": {
-    "@deepseek-ai/dsh-mcp-client": ">=0.2.1-rc.1 <0.3.0"
-  },
   "engines": {
     "node": ">=20.3"
   }
